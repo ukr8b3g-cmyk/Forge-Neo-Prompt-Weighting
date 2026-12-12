@@ -1,0 +1,67 @@
+.neo-pw-section {
+    position: relative;
+}
+
+#neo-pw-panel > button.label-wrap {
+    padding-inline-start: 2rem;
+}
+
+#neo-pw-live {
+    position: absolute;
+    z-index: 1;
+    inset-block-start: 0;
+    inset-inline-start: 0.25rem;
+    width: 2rem;
+    min-width: 0 !important;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+#neo-pw-live label {
+    display: grid;
+    place-items: center;
+    min-height: 2rem;
+    margin: 0;
+    padding: 0;
+}
+
+#neo-pw-live label > span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+#neo-pw-live input:checked {
+    border-color: var(--blue-600, #2563eb);
+    background-color: var(--blue-600, #2563eb);
+}
+
+#neo-pw-startup-button {
+    width: 100%;
+    white-space: normal;
+}
+
+#neo-pw-guide, #neo-pw-preview-note {
+    font-size: var(--text-sm, 0.875rem);
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+#neo-pw-guide strong {
+    color: var(--color-accent, #5685ed);
+}
+
+#neo-pw-terms textarea {
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+    line-height: 1.45;
+}
+
+#neo-pw-check-terms {
+    width: 100%;
+}

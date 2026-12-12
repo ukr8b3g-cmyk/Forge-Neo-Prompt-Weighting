@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="236" viewBox="0 0 1200 236" role="img" aria-labelledby="title desc">
+  <title id="title">Prompt Weighting for Forge Neo</title>
+  <desc id="desc">Fine-tune individual phrases in MOSS-Image and Krea 2. Example: blue ribbon at 1.2.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2=".18">
+      <stop stop-color="#0c101c"/><stop offset="1" stop-color="#121f3a"/>
+    </linearGradient>
+    <linearGradient id="accent">
+      <stop stop-color="#578eff"/><stop offset=".58" stop-color="#9ebeff"/><stop offset="1" stop-color="#ff9754"/>
+    </linearGradient>
+    <pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="#6c86be" opacity=".34"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="236" rx="18" fill="url(#bg)"/>
+  <rect x="704" y="6" width="482" height="220" rx="14" fill="url(#grid)"/>
+  <path d="M48 41h28m-28 10h28m-28 10h28" stroke="#7eabff" stroke-width="3" stroke-linecap="round"/>
+  <g fill="#b5cfff" stroke="#0d1422" stroke-width="2">
+    <circle cx="57" cy="41" r="5"/><circle cx="69" cy="51" r="5"/><circle cx="60" cy="61" r="5"/>
+  </g>
+  <g font-family="Segoe UI,Arial,sans-serif">
+    <text x="92" y="58" fill="#a9c5ff" font-size="20" letter-spacing="3.5" font-weight="700">FORGE NEO</text>
+    <text x="254" y="58" fill="#8799b9" font-size="20">/</text>
+    <text x="275" y="58" fill="#bbc9de" font-size="19" font-weight="500">v0.9.0</text>
+    <text x="43" y="139" font-size="78" font-weight="700" letter-spacing="-3.6" fill="#f5f8ff">Prompt Weighting<tspan fill="#ff9147">.</tspan></text>
+    <text x="48" y="190" fill="#bfcee6" font-size="26">Fine-tune phrases in MOSS-Image and Krea 2.</text>
+  </g>
+  <g font-family="Consolas,DejaVu Sans Mono,monospace" text-anchor="middle">
+    <path d="M761 93H1145" stroke="#586c90" stroke-width="2" stroke-dasharray="4 7"/>
+    <path d="M757 118C832 118 839 122 877 111S934 92 950 93C1014 94 1011 56 1095 56H1145" stroke="url(#accent)" stroke-width="5" stroke-linecap="round" fill="none"/>
+    <g stroke="#162033" stroke-width="4">
+      <circle cx="802" cy="118" r="9" fill="#659bff"/>
+      <circle cx="950" cy="93" r="9" fill="#b0ceff"/>
+      <circle cx="1095" cy="56" r="10" fill="#ff9548"/>
+    </g>
+    <g fill="#bed2f6" font-size="20"><text x="802" y="97">0.8</text><text x="950" y="72">1.0</text><text x="1095" y="35" fill="#ffb57d">1.2</text></g>
+    <rect x="773" y="145" width="350" height="58" rx="11" fill="#0e172a" stroke="#3d5276" stroke-width="1.5"/>
+    <text x="948" y="183" font-size="27" fill="#8faadc">(<tspan fill="#e9f1ff">blue ribbon</tspan>:<tspan fill="#ff9d58">1.2</tspan>)</text>
+  </g>
+</svg>
