@@ -80,13 +80,14 @@ def owns_native_method(obj, name):
         return True
     if name != "get_learned_conditioning":
         return False
-    # Forge decorates the native MOSS and Krea conditioning methods. Only
-    # accept PyTorch's wrapper around a callable defined by Forge itself.
+    # PyTorch 2.15 rebuilds the wrapper code to label its stack frame.
+    # Compare the code and its source, and require a Forge-defined inner function.
     from torch import inference_mode
 
+    probe = inference_mode()(lambda: None).__code__
     wrapped = getattr(method, "__wrapped__", None)
     wrapped_code = getattr(wrapped, "__code__", None)
-    return (code is inference_mode()(lambda: None).__code__
+    return (code == probe and code.co_filename == probe.co_filename
             and wrapped_code is not None and Path(wrapped_code.co_filename) == Path(source))
 
 

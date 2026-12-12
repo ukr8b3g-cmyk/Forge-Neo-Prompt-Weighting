@@ -428,6 +428,28 @@ class Conditioning(unittest.TestCase):
             model.get_learned_conditioning = method.__get__(model)
             self.assertFalse(owns_native_method(model, "get_learned_conditioning"))
 
+    def test_native_inference_mode_wrapper_with_copied_code(self):
+        # PyTorch 2.15 rebuilds each wrapper's code to label its stack frame.
+        # Exercise that behavior on earlier versions of PyTorch as well.
+        for module, class_name in (("backend.diffusion_engine.moss_image", "MOSSImage"),
+                                   ("backend.diffusion_engine.krea", "Krea2")):
+            with self.subTest(model=class_name):
+                source = module.rsplit(".", 1)[-1] + ".py"
+                def native(self, prompt):
+                    return torch.is_inference_mode_enabled()
+
+                native.__code__ = native.__code__.replace(co_filename=source)
+                decorated = torch.inference_mode()(native)
+                probe = torch.inference_mode()(lambda: None)
+                decorated.__code__ = decorated.__code__.replace()
+                self.assertIsNot(decorated.__code__, probe.__code__)
+                self.assertEqual(decorated.__code__, probe.__code__)
+
+                model = type(class_name, (), {"__module__": module, "get_learned_conditioning": decorated})()
+                with patch.dict(sys.modules, {module: types.SimpleNamespace(__file__=source)}):
+                    self.assertTrue(owns_native_method(model, "get_learned_conditioning"))
+                    self.assertTrue(model.get_learned_conditioning("cat"))
+
     def fixture(self, family):
         layers = family == "krea"
         class TextEncoder:
