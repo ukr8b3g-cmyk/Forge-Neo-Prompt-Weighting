@@ -161,7 +161,7 @@ class BrowserEntry(unittest.TestCase):
             mocks = {
                 "gradio": types.SimpleNamespace(Accordion=Block, Button=Block, State=Block,
                                                  Checkbox=Block, Column=Block, Textbox=Block, Dropdown=Block,
-                                                 Slider=Block, Row=Block, Markdown=Block),
+                                                 Slider=Block, Row=Block, Markdown=Block, HTML=Block, Radio=Block),
                 "modules": types.SimpleNamespace(scripts=ScriptHost, shared=shared, extensions=None),
                 "modules.paths_internal": types.SimpleNamespace(data_path=d, script_path=d),
                 "modules.processing": types.SimpleNamespace(StableDiffusionProcessingTxt2Img=Base),
