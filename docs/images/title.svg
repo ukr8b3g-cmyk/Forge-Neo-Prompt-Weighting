@@ -21,7 +21,7 @@
   <g font-family="Segoe UI,Arial,sans-serif">
     <text x="92" y="58" fill="#a9c5ff" font-size="20" letter-spacing="3.5" font-weight="700">FORGE NEO</text>
     <text x="254" y="58" fill="#8799b9" font-size="20">/</text>
-    <text x="275" y="58" fill="#bbc9de" font-size="19" font-weight="500">v0.9.0</text>
+    <text x="275" y="58" fill="#bbc9de" font-size="19" font-weight="500">v0.9.1</text>
     <text x="43" y="139" font-size="78" font-weight="700" letter-spacing="-3.6" fill="#f5f8ff">Prompt Weighting<tspan fill="#ff9147">.</tspan></text>
     <text x="48" y="190" fill="#bfcee6" font-size="26">Fine-tune phrases in MOSS-Image and Krea 2.</text>
   </g>

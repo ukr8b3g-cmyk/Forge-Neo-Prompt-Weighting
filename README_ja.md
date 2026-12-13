@@ -1,18 +1,20 @@
 # ![Prompt Weighting for Forge Neo](docs/images/title.svg)
 
-[English](README.md) · **v0.9.0** · Forge Neo **txt2img**
+[English](README.md) · **v0.9.1** · Forge Neo **txt2img**
 
 MOSS-Image と Krea 2 で、文章の一部だけに重みを付けられます。たとえば青いリボンを強調したいときは `a portrait with a (blue ribbon:1.2)`、控えめにしたいときは `(blue ribbon:0.8)` と書きます。生成前に語句ごとの倍率を確認できます。
 
 ![左の生成用チェックと次回起動用のボタンがある初期版の画面](docs/images/original-panel.png)
 
-*上は2つのスイッチの位置が分かる初期版です。[v0.9.0 の操作画面](#最初の1枚)では、方式と強度の選択、語句の確認ができます。*
+*上は2つのスイッチの位置が分かる初期版です。現在の操作は[最初の1枚](#最初の1枚)を参照してください。*
+
+v0.9.1 では、PyTorch 2.15 で Forge Neo 本体の条件付けを他の拡張との競合として誤検出する問題を修正しました。日本語・英語の切り替えと、設定欄にマウスを置くと開くヘルプも追加しました。
 
 ## 導入
 
 Forge Neo 本体と、内蔵の MOSS-Image または Krea 2 で生成するためのモデル一式を用意してください。拡張は本体の Python とローカルのトークナイザーを使用します。追加パッケージの導入や拡張によるモデルのダウンロードはありません。
 
-**ZIP で導入する場合**　[リリースページ](https://github.com/ukr8b3g-cmyk/Forge-Neo-Prompt-Weighting/releases/tag/v0.9.0)から拡張の ZIP をダウンロードします。Forge Neo を終了し、`Forge-Neo-Prompt-Weighting-v0.9.0.zip` を展開します。中の `forge-neo-prompt-weighting` フォルダーを `extensions` に入れて起動します。`extensions/forge-neo-prompt-weighting/scripts/neo_prompt_weighting_extension.py` があることを確認してください。フォルダーの二重配置や旧版との重複に注意してください。
+**ZIP で導入する場合**　[リリースページ](https://github.com/ukr8b3g-cmyk/Forge-Neo-Prompt-Weighting/releases/tag/v0.9.1)から拡張の ZIP をダウンロードします。Forge Neo を終了し、`Forge-Neo-Prompt-Weighting-v0.9.1.zip` を展開します。中の `forge-neo-prompt-weighting` フォルダーを `extensions` に入れて起動します。`extensions/forge-neo-prompt-weighting/scripts/neo_prompt_weighting_extension.py` があることを確認してください。フォルダーの二重配置や旧版との重複に注意してください。
 
 **GitHub から導入する場合**　[リポジトリ](https://github.com/ukr8b3g-cmyk/Forge-Neo-Prompt-Weighting)の URL を使います。**Extensions → Install from URL** に次の URL を貼り付け、**Install** を押して Forge Neo を再起動します。
 
@@ -30,14 +32,16 @@ Git 版を更新するときはローカルの変更がないことを確かめ�
 
 ## 最初の1枚
 
-1. **txt2img** でモデルを選び、参照画像モード、Hires.fix、Refiner をオフにします。**Prompt Weighting (MOSS / Krea 2)** の左にチェックを入れます。右端の矢印で設定を開閉できます。
-2. **Method** は **Encoder Blend**、**Weight Strength** は `1`、**Automatic emphasis** はオフで始めます。プロンプトに `a portrait with a (blue ribbon:1.2) and (gold trim:1.1)` を入力します。CFG が 1 より大きければ、ネガティブ欄に `(blur:0.8)` も試せます。
-3. **Check weighted terms** を押すと、左右の欄に語句と倍率が表示されます。入力文は変わりません。CFG 1 では Forge Neo がネガティブ欄を使わないため、**Ignored at CFG 1** と出ます。
+1. **txt2img** でモデルを選び、参照画像モード、Hires.fix、Refiner をオフにします。**プロンプトの重み付け (MOSS / Krea 2)** の左にチェックを入れ、右端の矢印で設定を開きます。パネル先頭の **言語 / Language** で日本語または English を選べます。選んだ言語は、この WebUI のアドレスごとにブラウザーへ保存されます。
+2. **方式**は **Encoder Blend**、**重みの強度**は `1`、**自動強調**はオフで始めます。プロンプトに `a portrait with a (blue ribbon:1.2) and (gold trim:1.1)` を入力します。CFG が 1 より大きければ、ネガティブ欄に `(blur:0.8)` も試せます。
+3. **重み付きの語句を確認**を押すと、左右の欄に語句と倍率が表示されます。入力文は変わりません。CFG 1 では Forge Neo がネガティブ欄を使わないため、**CFG 1 では使用しません**と表示されます。
 4. **Generate** を押します。実際に使われた方式と強度は、画像の生成情報の **Neo Prompt Weighting** と **Neo Prompt Weighting Strength** で確認できます。生成時にトークンの境界や他の拡張との競合を調べ、適用を見送った場合や途中まで適用した場合は **Neo Prompt Weighting Status** に理由を記録します。
 
-![v0.9.0 のパネル。左に blue ribbon と gold trim、右に blur の倍率を表示](docs/images/controls.png)
+チェック、方式、強度などの項目そのものにマウスを置くとヘルプが開きます。方式のヘルプでは Encoder Blend、Token Scale、V-Scaling の違いと対応モデルを確認できます。
 
-**Active** は次の送信で使うチェックの状態です。予約済みのジョブは送信時の設定を保ちます。**Next launch** は次回起動時の初期値です。オレンジ色のボタンで `neo-prompt-weighting.json` に保存し、**Cancel change** で変更を取り消せます。新規導入時の初期値はオフです。左のチェックはすぐに切り替えられます。
+![Encoder Blend、Token Scale、V-Scaling を比較する日本語ヘルプ](docs/images/hover-help-ja.png)
+
+**現在**は次の送信で使うチェックの状態です。予約済みのジョブは送信時の設定を保ちます。**次回起動**は次回起動時の初期値です。オレンジ色のボタンで `neo-prompt-weighting.json` に保存し、**変更を取り消す**で元に戻せます。新規導入時の初期値はオフです。左のチェックはすぐに切り替えられます。
 
 適用に成功した画像の生成情報を読み込むと、有効チェック、自動強調、方式、強度を復元できます。情報のない画像やスキップされた結果では、この4項目を維持します。旧版で方式が記録されていない等倍の結果は Encoder Blend に戻ります。貼り付け後、入力欄に生成情報が丸ごと残ったら、本文とネガティブの文章だけをそれぞれの欄に入れてください。
 
@@ -71,6 +75,7 @@ Git 版を更新するときはローカルの変更がないことを確かめ�
 ## 互換性と困ったとき
 
 - Forge Neo 2.34（`a8d7cd21`）の2つの導入環境で検証しました。**Krea 2 は CPU 検証のみです。** 本体のトークナイザー、文章処理、12層の出力整形を使い、Transformer 部分をテスト用に置き換えました。Krea 2 の実画像生成と画質は未検証です。
+- PyTorch 2.15 対応は、公式 2.15.0 CPU 版で Forge 本体の MOSS と Krea 2 の条件付け関数を使って確認しました。日英切り替えとヘルプは、Windows の Forge Neo と Forge Neo 2 を Edge で操作して確認しました。
 - **Standby** が出たら、その生成ではほかの拡張が優先されています。通常版（hako-mikan）の NegPiP は正の重みだけなら併用できます。負の重みを処理中の場合や、flyfront 版などの重み処理が動く場合はそちらが優先です。flyfront 版は V-Scaling だけをオフにしても基本処理が残る場合があります。切り替え後は次の画像の生成情報を確認してください。
 - 通常の文章で使ってください。img2img、参照画像、Hires.fix、Refiner、JSON/BBOX、途中切り替え、交互指定、`AND`、`BREAK`、非対応の重みは Forge Neo に任せます。LoRA タグはポジティブ欄に置きます。評価対象の片方の欄で検証に失敗した場合、両方を標準処理に戻します。
 - **a token crosses a weight boundary** が出たら、隣の句読点との間に空白を入れます。例は `(hero \(series\):1.2) , blue` です。文字としての丸括弧は `\(` と `\)` で書けます。

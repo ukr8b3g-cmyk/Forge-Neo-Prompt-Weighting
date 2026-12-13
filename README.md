@@ -1,18 +1,20 @@
 # ![Prompt Weighting for Forge Neo](docs/images/title.svg)
 
-[日本語](README_ja.md) · **v0.9.0** · Forge Neo **txt2img**
+[日本語](README_ja.md) · **v0.9.1** · Forge Neo **txt2img**
 
 Give a phrase more or less weight in MOSS-Image or Krea 2. Start with `a portrait with a (blue ribbon:1.2)`. Use `(blue ribbon:0.8)` to soften the same phrase. You can check the multipliers before generating.
 
 ![Original compact panel with the generation checkbox and the next-launch button](docs/images/original-panel.png)
 
-*The original compact panel shows the two switches. The [expanded v0.9.0 panel](#first-generation) adds the method, strength and term preview.*
+*The original compact panel shows the two switches. See [First generation](#first-generation) for the current controls.*
+
+v0.9.1 fixes standard Forge Neo conditioning detection on PyTorch 2.15. It also adds a Japanese/English switch and help that opens when you hover over a control.
 
 ## Installation
 
 Use a Forge Neo installation with the built-in MOSS-Image or Krea 2 engine and its required model files. The extension uses Forge's local tokenizers and Python environment. It downloads no models and needs no extra packages.
 
-**From a ZIP** — Download the extension ZIP from [Releases](https://github.com/ukr8b3g-cmyk/Forge-Neo-Prompt-Weighting/releases/tag/v0.9.0). Close Forge Neo, unpack `Forge-Neo-Prompt-Weighting-v0.9.0.zip` and copy the enclosed `forge-neo-prompt-weighting` folder into `extensions`. Start Forge Neo. Check that `extensions/forge-neo-prompt-weighting/scripts/neo_prompt_weighting_extension.py` exists. Keep only one copy of the extension.
+**From a ZIP** — Download the extension ZIP from [Releases](https://github.com/ukr8b3g-cmyk/Forge-Neo-Prompt-Weighting/releases/tag/v0.9.1). Close Forge Neo, unpack `Forge-Neo-Prompt-Weighting-v0.9.1.zip` and copy the enclosed `forge-neo-prompt-weighting` folder into `extensions`. Start Forge Neo. Check that `extensions/forge-neo-prompt-weighting/scripts/neo_prompt_weighting_extension.py` exists. Keep only one copy of the extension.
 
 **From GitHub** — Open **Extensions → Install from URL**, paste the [repository](https://github.com/ukr8b3g-cmyk/Forge-Neo-Prompt-Weighting) URL below and select **Install**. Restart Forge Neo.
 
@@ -30,12 +32,14 @@ To update a clean Git installation, run `git pull --ff-only` inside the extensio
 
 ## First generation
 
-1. In **txt2img**, choose the model and turn off reference mode, Hires.fix and Refiner. Tick the box to the left of **Prompt Weighting (MOSS / Krea 2)**. The arrow opens the controls independently.
+1. In **txt2img**, choose the model and turn off reference mode, Hires.fix and Refiner. Open **プロンプトの重み付け (MOSS / Krea 2)** with the arrow and select **English** in **言語 / Language**. The heading changes to **Prompt Weighting (MOSS / Krea 2)**. The browser remembers the language for this WebUI address. Tick the box to the left of the heading.
 2. Start with **Encoder Blend**, **Weight Strength** `1` and **Automatic emphasis** off. Enter `a portrait with a (blue ribbon:1.2) and (gold trim:1.1)`. At CFG above 1 you can also enter `(blur:0.8)` in the negative field.
 3. Click **Check weighted terms**. Check both columns for the phrases and multipliers. The preview reads the current text without changing it. At CFG 1 Forge ignores the negative field.
 4. Click **Generate**. In the image's generation info, look for **Neo Prompt Weighting** and **Neo Prompt Weighting Strength**. **Neo Prompt Weighting Status** explains a skipped or partial application. Token boundaries and competing extensions are checked during generation.
 
-![Expanded controls with blue ribbon and gold trim in the positive column and blur in the negative column](docs/images/controls.png)
+Hover over the checkbox, method selector, strength slider or other controls for help. The method help compares Encoder Blend, Token Scale and V-Scaling, including the models each one supports.
+
+![English hover help comparing Encoder Blend, Token Scale and V-Scaling](docs/images/hover-help-en.png)
 
 **Active** shows the checkbox for the next submission. Each job keeps its submitted controls. **Next launch** is the startup preference. The orange button saves that preference to `neo-prompt-weighting.json`. A fresh install starts off. Use **Cancel change** to undo a pending change. The live checkbox works immediately.
 
@@ -71,6 +75,7 @@ The first row shows a change in the red stripes. The second changes very little.
 ## Compatibility and troubleshooting
 
 - Tested on two installations of Forge Neo 2.34 (`a8d7cd21`). **Krea 2 has CPU coverage only.** The checks use the Forge tokenizer, text processing and 12-layer output layout with a test transformer. Image generation and visual quality on Krea 2 are unverified.
+- The PyTorch 2.15 fix was checked with Forge's MOSS and Krea 2 conditioning functions on the official 2.15.0 CPU build. The language selector and hover help were exercised in Windows Edge with Forge Neo and Forge Neo 2.
 - **Standby** means another extension has priority for this job. Standard hako-mikan NegPiP can coexist on ordinary positive weights. A negative-weight operation or an active weighting fork such as flyfront takes priority. In that fork, turning off V-Scaling alone can leave basic weighting active. Check the next job's generation info.
 - Use ordinary text. Forge handles img2img, references, Hires.fix, Refiner, JSON/BBOX layouts, prompt schedules, alternates, `AND`, `BREAK` and unsupported weights. Place LoRA tags in the positive field. A validation failure in either evaluated field sends both through native conditioning.
 - If a token crosses a weight boundary, insert a space before adjacent punctuation. Try `(hero \(series\):1.2) , blue`. Escape literal parentheses as `\(` and `\)`.
